@@ -1,7 +1,7 @@
-import 'package:pas_mobile/components/custom_section_card.dart';
-import 'package:pas_mobile/controller/detail_makanan_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pas_mobile/components/custom_section_card.dart';
+import 'package:pas_mobile/controller/detail_makanan_controller.dart';
 
 class DetailMakananPage extends StatelessWidget {
   DetailMakananPage({super.key});
@@ -28,12 +28,23 @@ class DetailMakananPage extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.grey.shade200,
                       borderRadius: BorderRadius.circular(8),
-                      image: DecorationImage(
-                        image: NetworkImage(controller.makanan.gambarMakanan),
-                        fit: BoxFit.cover,
-                        onError: (exception, stackTrace) {},
-                      ),
+                      image: controller.makanan.gambarMakanan.isNotEmpty
+                          ? DecorationImage(
+                              image: NetworkImage(
+                                controller.makanan.gambarMakanan,
+                              ),
+                              fit: BoxFit.cover,
+                              onError: (exception, stackTrace) {},
+                            )
+                          : null,
                     ),
+                    child: controller.makanan.gambarMakanan.isEmpty
+                        ? const Icon(
+                            Icons.fastfood,
+                            size: 48,
+                            color: Colors.grey,
+                          )
+                        : null,
                   ),
                 ),
                 Text(
@@ -63,7 +74,7 @@ class DetailMakananPage extends StatelessWidget {
               spacing: 12,
               children: [
                 TextField(
-                  controller: controller.qtyController,
+                  controller: controller.jumlahController,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
                     labelText: "Jumlah Makanan",
@@ -72,7 +83,7 @@ class DetailMakananPage extends StatelessWidget {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    controller.hitungBayar();
+                    controller.hitungTransaksi();
                   },
                   child: const Text("Bayar"),
                 ),
@@ -83,7 +94,7 @@ class DetailMakananPage extends StatelessWidget {
                     spacing: 4,
                     children: [
                       Text("Subtotal: Rp ${controller.subtotal.value.toInt()}"),
-                      Text("PPN (5%): Rp ${controller.ppn.value.toInt()}"),
+                      Text("PPN (11%): Rp ${controller.ppn.value.toInt()}"),
                       const SizedBox(height: 4),
                       Text(
                         "Total Bayar: Rp ${controller.totalBayar.value.toInt()}",
