@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:pas_mobile/models/loginModel.dart';
 import 'package:http/http.dart' as http;
 import 'package:pas_mobile/routes.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginPageController extends GetxController {
   TextEditingController txtUsername = TextEditingController();
@@ -33,6 +34,8 @@ class LoginPageController extends GetxController {
         if (response.statusCode == 200) {
           loginModel.value = loginModelFromJson(response.body);
           if (loginModel.value?.status == true) {
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString('token', loginModel.value?.token ?? '');
             Get.snackbar("Berhasil", loginModel.value!.message);
             //pindah ke main menu
             //get.off karena login nya di close
