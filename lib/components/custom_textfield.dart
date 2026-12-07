@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+// Warna utama aplikasi, ditulis langsung tanpa file tema.
+const warnaUtama = Color(0xFFFF6B2C);
+
 class CustomTextfield extends StatelessWidget {
   final String myHint;
   final TextEditingController txtController;
@@ -17,15 +20,15 @@ class CustomTextfield extends StatelessWidget {
 
   OutlineInputBorder _border(Color color, [double width = 1]) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(16),
       borderSide: BorderSide(color: color, width: width),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    final error = Theme.of(context).colorScheme.error;
+    const primary = warnaUtama;
+    const error = Colors.red;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// Warna utama aplikasi, ditulis langsung tanpa file tema.
+const warnaUtama = Color(0xFFFF6B2C);
+
 class CustomSectionCard extends StatelessWidget {
   final String title;
   final IconData icon;
@@ -17,7 +20,7 @@ class CustomSectionCard extends StatelessWidget {
     return Card(
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -25,11 +28,7 @@ class CustomSectionCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  icon,
-                  size: 20,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                Icon(icon, size: 20, color: warnaUtama),
                 const SizedBox(width: 8),
                 Text(
                   title,
