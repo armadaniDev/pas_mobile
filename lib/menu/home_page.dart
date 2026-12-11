@@ -14,14 +14,12 @@ class HomePage extends StatelessWidget {
   final listController = Get.put(ListMakananController());
   final cartController = Get.find<CartController>();
 
-  // Nama dari akun yang login, fallback "Foodies".
   String get namaPengguna {
     if (!Get.isRegistered<LoginPageController>()) return 'Foodies';
     final nama = Get.find<LoginPageController>().txtUsername.text.trim();
     return nama.isEmpty ? 'Foodies' : nama;
   }
 
-  // Tombol di card: hanya menambah keranjang, tidak pindah halaman.
   void tambahKeKeranjang(MakananModel makanan) {
     cartController.tambah(makanan);
     Get.snackbar(
@@ -38,7 +36,6 @@ class HomePage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // Header: sapaan + ikon keranjang dengan badge.
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: Row(
@@ -85,18 +82,10 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  // Grid 2 kolom, otomatis rebuild saat daftar menu berubah.
+  // Grid 2 kolom berisi card makanan.
   Widget daftarMenu() {
-    return Obx(() {
-      if (listController.listMakanan.isEmpty) {
-        return const _EmptyState(
-          icon: Icons.restaurant_outlined,
-          judul: 'Menu kosong',
-          keterangan: 'Belum ada makanan yang bisa dipesan.',
-        );
-      }
-
-      return GridView.builder(
+    return Obx(
+      () => GridView.builder(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
@@ -109,51 +98,10 @@ class HomePage extends StatelessWidget {
           final makanan = listController.listMakanan[index];
           return FoodCard(
             makanan: makanan,
-            onTap: () =>
-                Get.toNamed(Routes.detail_makanan, arguments: makanan),
+            onTap: () => Get.toNamed(Routes.detail_makanan, arguments: makanan),
             onAdd: () => tambahKeKeranjang(makanan),
           );
         },
-      );
-    });
-  }
-}
-
-// Empty state dipakai hanya di halaman ini, jadi digabung ke sini.
-class _EmptyState extends StatelessWidget {
-  final IconData icon;
-  final String judul;
-  final String keterangan;
-
-  const _EmptyState({
-    required this.icon,
-    required this.judul,
-    required this.keterangan,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 64, color: Colors.grey),
-            const SizedBox(height: 12),
-            Text(
-              judul,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              keterangan,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Colors.grey),
-            ),
-          ],
-        ),
       ),
     );
   }
